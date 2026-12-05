@@ -19,7 +19,7 @@
         .project-meta { font-size: 0.9rem; color: #aaa; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 30px; }
         .project-description { font-size: 1.1rem; color: #ccc; max-width: 700px; margin: 0 auto; font-weight: 300; }
         .project-gallery { max-width: 1400px; margin: 40px auto 0; display: flex; flex-direction: column; gap: 20px; padding: 0 20px; }
-        .project-gallery img { width: 100%; height: auto; display: block; border-radius: 4px; }
+        .project-gallery img { width: 100%; height: auto; display: block; border-radius: 4px; cursor: zoom-in; }
         .more-projects { background-color: #0a0a0a; padding: 80px 5%; border-top: 1px solid #222; margin-top: 80px; }
         .more-projects h2 { text-align: center; font-size: 1.5rem; font-weight: 300; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 40px; }
         .more-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 1400px; margin: 0 auto; }
@@ -30,6 +30,12 @@
         .more-info h3 { font-size: 1.1rem; font-weight: 500; margin-bottom: 5px; text-transform: uppercase; }
         footer { padding: 40px 20px; text-align: center; background-color: #000; border-top: 1px solid #222; }
         footer p { color: #666; font-size: 0.9rem; }
+        
+        .lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 2000; justify-content: center; align-items: center; }
+        .lightbox.active { display: flex; }
+        .lightbox img { max-width: 95%; max-height: 90vh; object-fit: contain; }
+        .lightbox-close { position: absolute; top: 20px; right: 25px; font-size: 2.5rem; color: #fff; cursor: pointer; z-index: 2001; line-height: 1; }
+
         @media (max-width: 768px) {
             .back-link span { display: none; } .back-link::before { content: "←"; font-size: 1.5rem; } .empty-space { width: auto; } .more-grid { grid-template-columns: 1fr; }
         }
@@ -59,16 +65,31 @@
     <section class="more-projects">
         <h2>Другие проекты</h2>
         <div class="more-grid">
-            <a href="project1.html" class="more-item">
-                <img src="images/project1-1.jpg" alt="Патриаршие">
-                <div class="more-info"><h3>Апартаменты на Патриарших</h3></div>
-            </a>
-            <a href="project3.html" class="more-item">
-                <img src="images/project3-1.jpg" alt="Серебряный фонтан">
-                <div class="more-info"><h3>ЖК «Серебряный фонтан»</h3></div>
-            </a>
+            <a href="project1.html" class="more-item"><img src="images/project1-1.jpg" alt="Патриаршие"><div class="more-info"><h3>Апартаменты на Патриарших</h3></div></a>
+            <a href="project3.html" class="more-item"><img src="images/project3-1.jpg" alt="Серебряный фонтан"><div class="more-info"><h3>ЖК «Серебряный фонтан»</h3></div></a>
         </div>
     </section>
     <footer><p>&copy; 2024 Elkanov Design. Все права защищены.</p></footer>
+
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <img id="lightbox-img" src="" alt="Просмотр">
+    </div>
+    <script>
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        document.querySelectorAll('.project-gallery img').forEach(img => {
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.src;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    </script>
 </body>
 </html>
