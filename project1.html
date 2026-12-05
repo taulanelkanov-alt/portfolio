@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Апартаменты на Патриарших | Elkanov Design</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background-color: #0a0a0a; color: #fff; line-height: 1.6; }
+        .navbar { position: fixed; top: 0; left: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(10px); z-index: 1000; }
+        .back-link { color: #fff; text-decoration: none; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; }
+        .nav-logo-center { display: flex; justify-content: center; }
+        .nav-logo-center img { height: 20px; }
+        .empty-space { width: 100px; }
+        .project-page { padding-top: 100px; padding-bottom: 80px; }
+        .project-header { max-width: 1000px; margin: 0 auto; text-align: center; padding: 40px 20px; }
+        .project-header h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 500; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 2px; }
+        .project-meta { font-size: 0.9rem; color: #aaa; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 30px; }
+        .project-description { font-size: 1.1rem; color: #ccc; max-width: 700px; margin: 0 auto; font-weight: 300; }
+        .project-gallery { max-width: 1400px; margin: 40px auto 0; display: flex; flex-direction: column; gap: 20px; padding: 0 20px; }
+        .project-gallery img { width: 100%; height: auto; display: block; border-radius: 4px; }
+        .more-projects { background-color: #0a0a0a; padding: 80px 5%; border-top: 1px solid #222; margin-top: 80px; }
+        .more-projects h2 { text-align: center; font-size: 1.5rem; font-weight: 300; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 40px; }
+        .more-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 1400px; margin: 0 auto; }
+        .more-item { position: relative; overflow: hidden; text-decoration: none; display: block; }
+        .more-item img { width: 100%; height: 300px; object-fit: cover; display: block; transition: transform 0.6s ease; }
+        .more-item:hover img { transform: scale(1.03); }
+        .more-info { position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px 20px 20px 20px; background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%); color: #fff; pointer-events: none; }
+        .more-info h3 { font-size: 1.1rem; font-weight: 500; margin-bottom: 5px; text-transform: uppercase; }
+        footer { padding: 40px 20px; text-align: center; background-color: #000; border-top: 1px solid #222; }
+        footer p { color: #666; font-size: 0.9rem; }
+        @media (max-width: 768px) {
+            .back-link span { display: none; } .back-link::before { content: "←"; font-size: 1.5rem; } .empty-space { width: auto; } .more-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="back-link"><span>← Назад к проектам</span></a>
+        <div class="nav-logo-center"><a href="index.html"><img src="images/ELKANOV_DESIGN.png" alt="Elkanov Design"></a></div>
+        <div class="empty-space"></div>
+    </nav>
+    <section class="project-page">
+        <div class="project-header">
+            <h1>Апартаменты на Патриарших</h1>
+            <p class="project-meta">Москва / 2024 / 140 м²</p>
+            <p class="project-description">Двухуровневые апартаменты в центре Москвы. Минимализм как основа: спокойная палитра, чистые линии, продуманный свет. В проекте — спальня, кабинет, кухня, гостиная и санузел.</p>
+        </div>
+        <div class="project-gallery">
+            <img src="images/project1-1.jpg" alt="Патриаршие 1">
+            <img src="images/project1-2.jpg" alt="Патриаршие 2">
+            <img src="images/project1-3.jpg" alt="Патриаршие 3">
+            <img src="images/project1-4.jpg" alt="Патриаршие 4">
+            <img src="images/project1-5.jpg" alt="Патриаршие 5">
+            <img src="images/project1-6.jpg" alt="Патриаршие 6">
+        </div>
+    </section>
+    <section class="more-projects">
+        <h2>Другие проекты</h2>
+        <div class="more-grid">
+            <a href="project2.html" class="more-item">
+                <img src="images/project2-1.jpg" alt="Эмпирей">
+                <div class="more-info"><h3>Ресторан «Эмпирей»</h3></div>
+            </a>
+            <a href="project3.html" class="more-item">
+                <img src="images/project3-1.jpg" alt="Серебряный фонтан">
+                <div class="more-info"><h3>ЖК «Серебряный фонтан»</h3></div>
+            </a>
+        </div>
+    </section>
+    <footer><p>&copy; 2024 Elkanov Design. Все права защищены.</p></footer>
+</body>
+</html>

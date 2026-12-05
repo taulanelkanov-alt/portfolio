@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Архитектура / Дизайн | Elkanov</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background-color: #0a0a0a; color: #fff; line-height: 1.6; overflow-x: hidden; }
+
+        /* --- ШАПКА --- */
+        .navbar { position: fixed; top: 0; left: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 8px 5%; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(10px); z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .nav-links-left { display: flex; gap: 25px; flex: 1; }
+        .nav-logo-center { flex: 1; display: flex; justify-content: center; }
+        .nav-logo-center img { height: 20px; width: auto; }
+        .nav-links-right { display: flex; gap: 25px; flex: 1; justify-content: flex-end; align-items: center; }
+        .nav-links-left a, .nav-links-right a.nav-link { color: #ccc; text-decoration: none; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s ease; }
+        .nav-links-left a:hover, .nav-links-right a.nav-link:hover { color: #fff; }
+        .nav-btn { padding: 8px 20px; background-color: #fff; color: #000; text-decoration: none; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; border-radius: 30px; transition: background 0.3s ease; }
+        .nav-btn:hover { background-color: #ccc; }
+        .mobile-menu-btn { display: none; color: white; font-size: 1.5rem; cursor: pointer; margin-left: 20px; }
+
+        /* --- ГЛАВНЫЙ ЭКРАН --- */
+        .hero { position: relative; height: 100vh; width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; overflow: hidden; }
+        .hero video { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); min-width: 100%; min-height: 100%; width: auto; height: auto; z-index: -1; object-fit: cover; }
+        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); z-index: 0; }
+        .hero-content { position: relative; z-index: 1; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .hero h1 { font-size: clamp(2rem, 6vw, 4.5rem); font-weight: 600; letter-spacing: 1px; text-transform: lowercase; margin-top: -10vh; }
+        .btn-hero { position: absolute; bottom: 50px; display: inline-block; padding: 15px 40px; background-color: #fff; color: #000; border: none; border-radius: 30px; text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s ease; }
+        .btn-hero:hover { background-color: #ccc; }
+
+        /* --- ПРОЕКТЫ --- */
+        .projects { padding: 80px 0; width: 100%; background-color: #0a0a0a; }
+        .section-title { text-align: center; font-size: 1.5rem; margin-bottom: 50px; font-weight: 300; letter-spacing: 3px; text-transform: uppercase; }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); row-gap: 60px; column-gap: 0; width: 100%; }
+        .grid-item { position: relative; overflow: hidden; background: #000; cursor: pointer; display: block; text-decoration: none; }
+        .grid-item img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; transition: transform 0.6s ease; }
+        .grid-item:hover img { transform: scale(1.03); }
+        .project-info { position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px 20px 20px 20px; background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%); color: #fff; pointer-events: none; }
+        .project-info h3 { font-size: 1.1rem; font-weight: 500; margin-bottom: 5px; letter-spacing: 1px; text-transform: uppercase; }
+        .project-info p { font-size: 0.8rem; color: #ccc; font-weight: 300; }
+
+        /* --- ОБО МНЕ --- */
+        .about { padding: 120px 5%; background-color: #0a0a0a; border-top: 1px solid #222; }
+        .about-container { max-width: 1200px; margin: 0 auto; display: flex; gap: 60px; align-items: center; }
+        .about-image { flex: 1; border-radius: 10px; overflow: hidden; }
+        .about-image img { width: 100%; height: auto; display: block; object-fit: cover; aspect-ratio: 3/4; }
+        .about-text { flex: 1.5; }
+        .about-text span { color: #888; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; display: block; margin-bottom: 15px; }
+        .about-text h2 { font-size: 2.5rem; font-weight: 500; margin-bottom: 30px; }
+        .about-text p { font-size: 1.05rem; color: #aaa; margin-bottom: 20px; line-height: 1.8; }
+        .about-text strong { color: #fff; font-weight: 600; }
+
+        /* --- УСЛУГИ --- */
+        .services { padding: 100px 5%; background-color: #111; border-top: 1px solid #222; }
+        .services-container { max-width: 1400px; margin: 0 auto; }
+        .services-header { color: #888; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 40px; }
+        .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #333; border-bottom: 1px solid #333; }
+        .service-item { padding: 40px 30px; border-right: 1px solid #333; transition: background 0.3s ease; }
+        .service-item:last-child { border-right: none; }
+        .service-item:hover { background: #1a1a1a; }
+        .service-item span { color: #666; font-size: 0.85rem; display: block; margin-bottom: 15px; }
+        .service-item h3 { font-size: 1.1rem; font-weight: 500; margin-bottom: 15px; color: #fff; }
+        .service-item p { font-size: 0.9rem; color: #999; line-height: 1.6; }
+
+        /* --- КОНТАКТЫ --- */
+        .contacts { padding: 100px 5%; background-color: #0a0a0a; border-top: 1px solid #222; }
+        .contacts-container { max-width: 1400px; margin: 0 auto; }
+        .contacts-header { color: #888; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 40px; }
+        .contacts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .contact-card { display: block; text-decoration: none; padding: 30px; background: transparent; border: 1px solid #333; border-radius: 5px; transition: all 0.3s ease; }
+        .contact-card:hover { border-color: #666; background: #111; }
+        .contact-card span { color: #666; font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 15px; }
+        .contact-card p { color: #fff; font-size: 1rem; font-weight: 500; }
+
+        /* --- ПОДВАЛ --- */
+        footer { padding: 50px 5%; background-color: #0a0a0a; border-top: 1px solid #222; display: flex; justify-content: space-between; align-items: center; }
+        footer img { height: 30px; width: auto; }
+        footer p { color: #666; font-size: 0.85rem; }
+
+        /* --- АДАПТИВНОСТЬ --- */
+        @media (max-width: 1024px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .service-item:nth-child(2) { border-right: none; }
+            .service-item:nth-child(1), .service-item:nth-child(2) { border-bottom: 1px solid #333; }
+            .contacts-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 900px) {
+            .nav-links-left, .nav-links-right a.nav-link { display: none; }
+            .mobile-menu-btn { display: block; }
+            .nav-logo-center { justify-content: flex-start; }
+            .nav-links-right { flex: 0; }
+            .grid { grid-template-columns: 1fr; row-gap: 20px; }
+            .hero h1 { font-size: 2rem; margin-top: -20vh; }
+            .btn-hero { bottom: 30px; }
+            .about-container { flex-direction: column; gap: 30px; }
+            .about-image { width: 100%; max-width: 400px; }
+            .about-text h2 { font-size: 2rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .service-item { border-right: none; border-bottom: 1px solid #333; }
+            .service-item:last-child { border-bottom: none; }
+            .contacts-grid { grid-template-columns: 1fr; }
+            footer { flex-direction: column; gap: 20px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-links-left">
+            <a href="#projects">Работы</a>
+            <a href="#about">Обо мне</a>
+            <a href="#services">Услуги</a>
+        </div>
+        <div class="nav-logo-center">
+            <a href="index.html"><img src="images/ELKANOV_DESIGN.png" alt="Elkanov Design"></a>
+        </div>
+        <div class="nav-links-right">
+            <a href="#contacts" class="nav-link">Контакты</a>
+            <a href="https://t.me/taulan_elkanov" target="_blank" class="nav-btn">Написать мне</a>
+            <div class="mobile-menu-btn">☰</div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <video autoplay muted loop playsinline>
+            <source src="images/video.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>дизайн / архитектура</h1>
+            <a href="#projects" class="btn-hero">Смотреть проекты</a>
+        </div>
+    </header>
+
+    <section id="projects" class="projects">
+        <h2 class="section-title">Проекты</h2>
+        <div class="grid">
+            <a href="project1.html" class="grid-item">
+                <img src="images/project1-1.jpg" alt="Апартаменты на Патриарших">
+                <div class="project-info"><h3>Апартаменты на Патриарших</h3><p>Москва, 2024</p></div>
+            </a>
+            <a href="project2.html" class="grid-item">
+                <img src="images/project2-1.jpg" alt="Ресторан «Эмпирей»">
+                <div class="project-info"><h3>Ресторан «Эмпирей»</h3><p>Москва, 2023</p></div>
+            </a>
+            <a href="project3.html" class="grid-item">
+                <img src="images/project3-1.jpg" alt="ЖК «Серебряный фонтан»">
+                <div class="project-info"><h3>ЖК «Серебряный фонтан»</h3><p>Москва, 2024</p></div>
+            </a>
+            <a href="project4.html" class="grid-item">
+                <img src="images/project4-1.jpg" alt="Апартаменты «Звёзды Арбата»">
+                <div class="project-info"><h3>Апартаменты «Звёзды Арбата»</h3><p>Москва, 2023</p></div>
+            </a>
+
+            <!-- ЖК РЕКА (использует project5) -->
+            <a href="project5.html" class="grid-item">
+                <img src="images/project5-1.jpg" alt="ЖК «Река»">
+                <div class="project-info"><h3>ЖК «Река»</h3><p>Москва, 2024 · 160 м²</p></div>
+            </a>
+
+            <!-- ТАШ МАРАЛ (использует project6) -->
+            <a href="project6.html" class="grid-item">
+                <img src="images/project6-1.jpg" alt="Отель ТАШ МАРАЛ">
+                <div class="project-info"><h3>Отель ТАШ МАРАЛ</h3><p>Архыз, благоустройство</p></div>
+            </a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="about-container">
+            <div class="about-image"><img src="images/photo.jpg" alt="Таулан Эльканов"></div>
+            <div class="about-text">
+                <span>ОБО МНЕ</span>
+                <h2>Таулан Эльканов</h2>
+                <p><strong>Дизайнер-визуализатор интерьеров и экстерьеров с 10-летним опытом.</strong> По образованию магистр архитектуры (РУДН), начинал в дизайн-студиях с полных дизайн-проектов, позже полностью перешёл в визуализацию.</p>
+                <p>Работаю в 3ds Max, Corona Render, V-Ray, Photoshop, активно использую нейросети для ускорения подачи.</p>
+                <p>За плечами — жилые, коммерческие и премиальные проекты, включая реализованные объекты. Понимаю не только как сделать картинку красивой, но и как она должна работать в реальном проекте.</p>
+                <p>Работаю напрямую с дизайнерами, архитекторами и частными заказчиками. Соблюдаю сроки, ценю аккуратность и качество.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="services-container">
+            <div class="services-header">УСЛУГИ</div>
+            <div class="services-grid">
+                <div class="service-item"><span>01</span><h3>3D-визуализация интерьеров</h3><p>Фотореалистичные рендеры жилых, коммерческих и премиальных интерьеров.</p></div>
+                <div class="service-item"><span>02</span><h3>Архитектурный рендеринг</h3><p>Визуализация экстерьеров, фасадов и благоустройства территории.</p></div>
+                <div class="service-item"><span>03</span><h3>Обработка нейросетями</h3><p>Оживление статичных рендеров, генерация видео и улучшение подачи.</p></div>
+                <div class="service-item"><span>04</span><h3>Постобработка</h3><p>Цветокоррекция, доводка света и деталей в Photoshop.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts" class="contacts">
+        <div class="contacts-container">
+            <div class="contacts-header">КОНТАКТЫ</div>
+            <div class="contacts-grid">
+                <a href="https://t.me/taulan_elkanov" target="_blank" class="contact-card"><span>TELEGRAM</span><p>@taulan_elkanov</p></a>
+                <a href="https://behance.net/taulan_elkanov" target="_blank" class="contact-card"><span>BEHANCE</span><p>behance.net/taulan_elkanov</p></a>
+                <a href="mailto:design.by.elkanov@yandex.ru" class="contact-card"><span>EMAIL</span><p>design.by.elkanov@yandex.ru</p></a>
+                <a href="tel:+79283830902" class="contact-card"><span>ТЕЛЕФОН</span><p>+7 928 383-09-02</p></a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <img src="images/ELKANOV_DESIGN.png" alt="Elkanov Design">
+        <p>Таулан Эльканов © 2026. Все права защищены.</p>
+    </footer>
+
+</body>
+</html>
